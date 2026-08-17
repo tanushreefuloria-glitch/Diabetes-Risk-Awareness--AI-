@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diabetes Risk Awareness AI | Educational Health Assessment</title>
+  <meta name="description" content="A modern, non-diagnostic educational diabetes risk-awareness tool designed to help individuals explore metabolic risk factors and promote preventive healthcare conversations." />
+  <meta name="keywords" content="diabetes risk awareness, type 2 diabetes, health education, metabolic health, lifestyle prevention" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Top Medical Disclaimer Bar -->
+  <div class="disclaimer-banner" role="alert">
+    <div class="container">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>
+        <strong>Educational Purpose Only:</strong> This tool does not diagnose diabetes, predict diabetes presence, or replace professional medical advice or testing. Always consult a qualified healthcare provider.
+      </span>
+    </div>
+  </div>
+
+  <!-- Primary Header & Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a class="brand-logo nav-link" data-view="home" href="#home">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            <path d="M12 9v6M9 12h6"/>
+          </svg>
+        </div>
+        <div class="brand-name">
+          <span class="brand-title">Diabetes Risk Awareness</span>
+          <span class="brand-subtitle">AI Health Education</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-links" id="navMenu">
+        <li class="nav-item"><a href="#home" class="nav-link active" data-view="home">Home</a></li>
+        <li class="nav-item"><a href="#assessment" class="nav-link" data-view="assessment">Risk Assessment</a></li>
+        <li class="nav-item"><a href="#results" class="nav-link" data-view="results" style="display: none;">My Results</a></li>
+        <li class="nav-item"><a href="#education" class="nav-link" data-view="education">Diabetes Education</a></li>
+        <li class="nav-item"><a href="#about" class="nav-link" data-view="about">About Project</a></li>
+        <li class="nav-item" style="margin-left: 0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-action="start-assessment">
+            <span>Start Assessment</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </li>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main View Container (Single Page Application Router) -->
+  <main id="app-main">
+
+    <!-- ======================================================================
+         VIEW 1: HOME (LANDING PAGE)
+         ====================================================================== -->
+    <section class="view-section active" id="home-view">
+      <!-- Hero Section -->
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="badge badge-primary hero-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Non-Diagnostic Educational Tool</span>
+            </div>
+            
+            <h1 class="hero-title">
+              Understand Your Health.<br />
+              <span>Elevate Your Risk Awareness.</span>
+            </h1>
+
+            <p class="hero-desc">
+              Type 2 diabetes often develops gradually without clear warning signs. Explore your lifestyle, family background, and cardiometabolic risk factors through an interactive, transparent educational assessment.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-action="start-assessment" id="btnHeroStart">
+                <span>Start Risk Assessment</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" data-action="explore-education">
+                <span>Explore Education Hub</span>
+              </button>
+            </div>
+
+            <!-- Trust / Methodology Badges -->
+            <div class="hero-trust-badges">
+              <div class="trust-badge-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>100% Private (No data stored)</span>
+              </div>
+              <div class="trust-badge-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Evidence-Informed Scoring</span>
+              </div>
+              <div class="trust-badge-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <span>Clear Factor Attribution</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Preview Card -->
+          <div class="hero-visual-card">
+            <div class="preview-meter-card">
+              <div class="meter-header">
+                <div>
+                  <h4 style="color:var(--slate-900);">Awareness Stratification</h4>
+                  <p style="font-size:0.8rem; color:var(--slate-500); margin:0;">Transparent classification model</p>
+                </div>
+                <span class="meter-tag">AI Educational Framework</span>
+              </div>
+
+              <div class="demo-bands">
+                <div class="demo-band-item demo-band-low">
+                  <span>Lower Awareness Band</span>
+                  <span class="badge badge-low">Baseline Risk</span>
+                </div>
+                <div class="demo-band-item demo-band-mod">
+                  <span>Moderate Awareness Band</span>
+                  <span class="badge badge-mod">Vigilance &amp; Action</span>
+                </div>
+                <div class="demo-band-item demo-band-high">
+                  <span>Higher Awareness Band</span>
+                  <span class="badge badge-high">Clinical Consultation</span>
+                </div>
+              </div>
+
+              <div style="background:#ffffff; border-radius:var(--radius-lg); padding:1rem; border:1px solid var(--slate-200); font-size:0.825rem; color:var(--slate-600);">
+                <strong style="color:var(--primary-700); display:block; margin-bottom:0.25rem;">Why Risk Awareness Matters:</strong>
+                Clinical trials show that over <strong>50% of Type 2 diabetes cases</strong> can be prevented or significantly delayed through timely awareness and evidence-based lifestyle changes.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Global Diabetes Insights / Stats -->
+      <div class="section" style="background-color: #ffffff; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200);">
+        <div class="container">
+          <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem auto;">
+            <span class="badge badge-secondary">Global Health Context</span>
+            <h2 style="margin-top:0.5rem;">Why Early Awareness Is Critical</h2>
+            <p>Type 2 diabetes is one of the fastest-growing global health challenges, yet routine awareness makes early intervention possible.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number">537M+</div>
+              <div class="stat-label">Adults Living with Diabetes</div>
+              <p class="stat-desc">Estimated worldwide by the International Diabetes Federation (IDF), projected to rise to 783M by 2045.</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-number">1 in 2</div>
+              <div class="stat-label">Remain Undiagnosed</div>
+              <p class="stat-desc">Nearly half of all adults with early diabetes or prediabetes are unaware of their metabolic status.</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-number">58%</div>
+              <div class="stat-label">Risk Reduction via Lifestyle</div>
+              <p class="stat-desc">Proven by the Diabetes Prevention Program (DPP) through moderate daily exercise and balanced nutrition.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Process Pipeline -->
+      <div class="section">
+        <div class="container">
+          <div style="text-align:center; max-width:680px; margin:0 auto;">
+            <span class="badge badge-primary">Simple &amp; Non-Invasive</span>
+            <h2 style="margin-top:0.5rem;">How the Assessment Works</h2>
+            <p>Complete a structured questionnaire in under 3 minutes to evaluate evidence-informed metabolic indicators.</p>
+          </div>
+
+          <div class="flow-grid">
+            <div class="flow-step-card">
+              <div class="flow-step-number">1</div>
+              <h4 class="flow-step-title">Answer Questions</h4>
+              <p class="flow-step-desc">Respond to 10 questions covering genetics, age, physical activity, dietary patterns, and vitals.</p>
+            </div>
+
+            <div class="flow-step-card">
+              <div class="flow-step-number">2</div>
+              <h4 class="flow-step-title">Algorithmic Scoring</h4>
+              <p class="flow-step-desc">The educational engine tallies weighted risk factors based on established epidemiological indices.</p>
+            </div>
+
+            <div class="flow-step-card">
+              <div class="flow-step-number">3</div>
+              <h4 class="flow-step-title">Awareness Level</h4>
+              <p class="flow-step-desc">Receive your categorized awareness profile (Lower, Moderate, or Higher) with a transparent visual meter.</p>
+            </div>
+
+            <div class="flow-step-card">
+              <div class="flow-step-number">4</div>
+              <h4 class="flow-step-title">Action Roadmap</h4>
+              <p class="flow-step-desc">Review tailored lifestyle guidance, biological explanations, and questions for your doctor.</p>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top:3rem;">
+            <button type="button" class="btn btn-primary btn-lg" data-action="start-assessment">
+              <span>Start Risk Assessment Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 2: RISK ASSESSMENT QUESTIONNAIRE
+         ====================================================================== -->
+    <section class="view-section section" id="assessment-view">
+      <div class="container assessment-container">
+        
+        <!-- Header -->
+        <div class="assessment-header">
+          <span class="badge badge-primary">Interactive Assessment</span>
+          <h1 style="margin-top:0.5rem; font-size:2.25rem;">Diabetes Risk Awareness Questionnaire</h1>
+          <p style="max-width:620px; margin:0.5rem auto 0 auto;">
+            Please select the answers that best reflect your current health, family history, and daily habits. All calculations occur locally in your browser.
+          </p>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="assessment-progress-wrapper">
+          <div class="progress-info-row">
+            <span>Assessment Progress</span>
+            <span>Step <span id="currentStepNum">1</span> of <span id="totalStepsNum">3</span></span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+          </div>
+          <div class="step-indicators-row" id="stepIndicatorsRow">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Inline Validation Warning Alert -->
+        <div class="validation-alert" id="stepValidationAlert">
+          <!-- Populated when user attempts to proceed without answering -->
+        </div>
+
+        <!-- Questionnaire Questions Container -->
+        <form id="questionnaireForm" onsubmit="return false;">
+          <div id="questionnaireContainer">
+            <!-- Dynamically populated from QUESTIONNAIRE_DATA in app.js -->
+          </div>
+
+          <!-- Stepper Navigation Action Buttons -->
+          <div class="step-actions">
+            <button type="button" class="btn btn-secondary btn-lg" id="btnStepPrev" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <span>Previous Step</span>
+            </button>
+
+            <button type="button" class="btn btn-primary btn-lg" id="btnStepNext">
+              <span>Continue to Next Step</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 3: RESULTS DASHBOARD
+         ====================================================================== -->
+    <section class="view-section section" id="results-view">
+      <div class="container results-container">
+        
+        <!-- Results Main Card -->
+        <div class="results-header-card">
+          <div class="results-badge-wrap">
+            <span class="badge badge-secondary">Educational Risk Assessment Summary</span>
+            <span style="font-size:0.85rem; color:var(--slate-500); font-weight:600;" id="resultsDateStamp"></span>
+          </div>
+
+          <div class="awareness-score-main">
+            <div class="awareness-title-block">
+              <h2>Your Awareness Level:</h2>
+              <div>
+                <span class="awareness-level-badge" id="resultsLevelBadge">Calculating...</span>
+              </div>
+              <p class="awareness-summary-text" id="resultsSummaryText"></p>
+              
+              <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:var(--radius-md); padding:0.85rem 1rem; margin-top:1rem;">
+                <strong style="color:var(--slate-800); font-size:0.875rem; display:block; margin-bottom:0.2rem;">Recommended Next Step:</strong>
+                <p style="font-size:0.875rem; color:var(--slate-600); margin:0;" id="resultsClinicalRec"></p>
+              </div>
+            </div>
+
+            <!-- Visual Awareness Gauge -->
+            <div class="gauge-box">
+              <div style="font-family:var(--font-display); font-size:2.25rem; font-weight:800; color:var(--slate-900);" id="resultsScoreNum">0</div>
+              <div style="font-size:0.8rem; color:var(--slate-500); font-weight:600; text-transform:uppercase;" id="resultsScoreMax">/ 55 Awareness Index</div>
+
+              <div class="meter-scale-bar">
+                <div class="meter-needle" id="meterNeedle" style="left: 15%;"></div>
+              </div>
+
+              <div class="meter-labels">
+                <span style="color:var(--risk-low-text);">Lower</span>
+                <span style="color:var(--risk-mod-text);">Moderate</span>
+                <span style="color:var(--risk-high-text);">Higher</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Contributing Risk Factors Analysis -->
+        <div class="breakdown-section">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <span class="badge badge-primary">Detailed Analysis</span>
+              <h2 style="margin-top:0.4rem;">Contributing Factor Breakdown</h2>
+              <p>Explore why each factor contributes to your metabolic awareness score and its underlying physiological mechanism.</p>
+            </div>
+          </div>
+
+          <div class="factor-cards-grid" id="factorCardsGrid">
+            <!-- Dynamically populated from risk-engine.js -->
+          </div>
+        </div>
+
+        <!-- Section: Actionable Lifestyle Roadmap -->
+        <div class="roadmap-card">
+          <span class="badge badge-secondary">Preventative Lifestyle Pillars</span>
+          <h3 style="margin-top:0.4rem; font-size:1.6rem;">Your Actionable Health Roadmap</h3>
+          <p>Scientific evidence consistently shows that everyday micro-habits have profound effects on insulin sensitivity.</p>
+
+          <div class="roadmap-pillars-grid" id="roadmapPillarsGrid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Section: Questions for Your Healthcare Provider -->
+        <div class="doctor-checklist-card">
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.5rem;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary-600);"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <h3 style="font-size:1.4rem; margin:0;">Discussion Guide for Your Doctor</h3>
+          </div>
+          <p>Bring these tailored questions to your next general checkup to facilitate an informed, productive conversation with your clinician.</p>
+
+          <ul class="doctor-questions-list" id="doctorQuestionsList">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+
+        <!-- Results Actions Bar -->
+        <div class="results-actions-card">
+          <div>
+            <h4 style="margin-bottom:0.25rem;">Save or Share Your Summary</h4>
+            <p style="font-size:0.85rem; color:var(--slate-500); margin:0;">Print or export a PDF copy for your personal wellness records.</p>
+          </div>
+
+          <div class="flex gap-3">
+            <button type="button" class="btn btn-secondary" id="btnRestartAssessment">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              <span>Retake Assessment</span>
+            </button>
+
+            <button type="button" class="btn btn-primary" id="btnPrintSummary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+              <span>Print / Save Health Summary</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 4: DIABETES EDUCATION HUB
+         ====================================================================== -->
+    <section class="view-section section" id="education-view">
+      <div class="container">
+        
+        <div class="education-hero">
+          <span class="badge badge-primary">Evidence-Based Learning</span>
+          <h1 style="margin-top:0.5rem; font-size:2.5rem;">Diabetes Health Education Hub</h1>
+          <p>
+            Explore essential medical fundamentals regarding glucose metabolism, warning symptoms, clinical diagnostic tests, and interactive myth-busters.
+          </p>
+        </div>
+
+        <!-- Sub-Navigation Tabs -->
+        <div class="edu-tabs-row">
+          <button type="button" class="edu-tab-btn active" data-tab="overview">What is Type 2 Diabetes?</button>
+          <button type="button" class="edu-tab-btn" data-tab="types">Types Comparison</button>
+          <button type="button" class="edu-tab-btn" data-tab="symptoms">Early Warning Signs</button>
+          <button type="button" class="edu-tab-btn" data-tab="tests">Diagnostic Tests</button>
+          <button type="button" class="edu-tab-btn" data-tab="myths">Myth vs. Fact</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div class="edu-tab-pane active" id="edu-tab-overview">
+          <div class="grid grid-2 gap-6 items-center">
+            <div>
+              <span class="badge badge-secondary">Pathophysiology Simplified</span>
+              <h2 style="margin:0.75rem 0 1rem 0;">Understanding Insulin Resistance</h2>
+              <p>
+                When you consume food, carbohydrates are broken down into glucose, entering your bloodstream. The pancreas responds by producing <strong>insulin</strong>, a hormone that functions like a key to unlock muscle, fat, and liver cells so they can absorb glucose for energy.
+              </p>
+              <p>
+                In <strong>Type 2 diabetes</strong>, cells develop <em>insulin resistance</em>—the cellular locks become less responsive. The pancreas initially works overtime producing extra insulin to compensate. Over years, the pancreatic beta cells become fatigued, blood glucose levels gradually rise, leading to prediabetes and eventually Type 2 diabetes.
+              </p>
+              <div style="background:var(--primary-50); border:1px solid var(--primary-200); border-radius:var(--radius-md); padding:1rem; margin-top:1.25rem;">
+                <strong style="color:var(--primary-900); font-size:0.9rem;">Key Takeaway:</strong>
+                <p style="font-size:0.85rem; color:var(--primary-800); margin:0.25rem 0 0 0;">
+                  Because insulin resistance begins silently 5 to 10 years before clinical diabetes is diagnosed, proactive risk awareness is our most powerful preventative weapon.
+                </p>
+              </div>
+            </div>
+
+            <div class="card" style="background:#ffffff; border-radius:var(--radius-2xl);">
+              <h3 style="font-size:1.3rem; margin-bottom:1rem; color:var(--slate-900);">Major Contributing Risk Factors</h3>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem;">
+                <li style="display:flex; gap:0.6rem; font-size:0.9rem; color:var(--slate-700);">
+                  <span style="color:var(--primary-600); font-weight:bold;">•</span>
+                  <strong>Excess Visceral Adiposity:</strong> Fat deposited around internal abdominal organs releases inflammatory cytokines that block insulin receptors.
+                </li>
+                <li style="display:flex; gap:0.6rem; font-size:0.9rem; color:var(--slate-700);">
+                  <span style="color:var(--primary-600); font-weight:bold;">•</span>
+                  <strong>Physical Inactivity:</strong> Inactive skeletal muscle tissue down-regulates GLUT4 glucose transport proteins.
+                </li>
+                <li style="display:flex; gap:0.6rem; font-size:0.9rem; color:var(--slate-700);">
+                  <span style="color:var(--primary-600); font-weight:bold;">•</span>
+                  <strong>Genetics &amp; Family Heritage:</strong> Variations in genes influencing beta-cell mass and hepatic glucose production increase susceptibility.
+                </li>
+                <li style="display:flex; gap:0.6rem; font-size:0.9rem; color:var(--slate-700);">
+                  <span style="color:var(--primary-600); font-weight:bold;">•</span>
+                  <strong>Sleep Disturbances &amp; Stress:</strong> Chronic sleep restriction triggers nighttime cortisol spikes, directly raising fasting blood sugar.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TYPES COMPARISON -->
+        <div class="edu-tab-pane" id="edu-tab-types">
+          <div style="margin-bottom:1.5rem;">
+            <h2>Comparing Diabetes Classifications</h2>
+            <p>Understanding the key differences between the primary forms of diabetes.</p>
+          </div>
+
+          <div class="edu-table-wrap">
+            <table class="medical-table">
+              <thead>
+                <tr>
+                  <th>Characteristic</th>
+                  <th>Type 1 Diabetes</th>
+                  <th>Type 2 Diabetes</th>
+                  <th>Gestational Diabetes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary Cause</strong></td>
+                  <td>Autoimmune destruction of insulin-producing pancreatic beta cells.</td>
+                  <td>Progressive insulin resistance paired with relative insulin secretion deficit.</td>
+                  <td>Placental hormones blocking mother's insulin action during pregnancy.</td>
+                </tr>
+                <tr>
+                  <td><strong>Typical Onset</strong></td>
+                  <td>Usually childhood, adolescence, or early adulthood (can occur at any age).</td>
+                  <td>Predominantly adults (45+), but increasingly seen in young adults.</td>
+                  <td>Second or third trimester of pregnancy (weeks 24–28).</td>
+                </tr>
+                <tr>
+                  <td><strong>Insulin Need</strong></td>
+                  <td>Lifelong daily insulin therapy required for survival.</td>
+                  <td>Lifestyle modifications, oral medications, GLP-1s, or insulin if needed.</td>
+                  <td>Dietary control, exercise, and temporary insulin/medication if indicated.</td>
+                </tr>
+                <tr>
+                  <td><strong>Preventability</strong></td>
+                  <td>Currently not preventable (active autoimmune research ongoing).</td>
+                  <td><strong>Up to 58% preventable</strong> through diet, exercise, and weight control.</td>
+                  <td>Partially modifiable through pre-pregnancy weight and physical activity.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: SYMPTOMS -->
+        <div class="edu-tab-pane" id="edu-tab-symptoms">
+          <div style="margin-bottom:1.5rem;">
+            <h2>Common Warning Signs &amp; Symptoms</h2>
+            <p>While early stages are often asymptomatic, these classic clinical signs warrant a medical evaluation.</p>
+          </div>
+
+          <div class="symptoms-grid" id="symptomsGrid">
+            <!-- Dynamically populated from education.js -->
+          </div>
+        </div>
+
+        <!-- TAB 4: CLINICAL TESTS -->
+        <div class="edu-tab-pane" id="edu-tab-tests">
+          <div style="margin-bottom:1.5rem;">
+            <h2>Understanding Clinical Blood Tests</h2>
+            <p>Standard laboratory diagnostic benchmarks defined by the American Diabetes Association (ADA) and World Health Organization (WHO).</p>
+          </div>
+
+          <div id="testsContainer" style="max-width:800px; margin:0 auto;">
+            <!-- Dynamically populated from education.js -->
+          </div>
+        </div>
+
+        <!-- TAB 5: MYTH VS FACT -->
+        <div class="edu-tab-pane" id="edu-tab-myths">
+          <div style="margin-bottom:1.5rem; text-align:center;">
+            <h2>Diabetes Myth vs. Fact</h2>
+            <p>Debunking common misconceptions with verified scientific evidence.</p>
+          </div>
+
+          <div class="myth-cards-grid" id="mythCardsGrid">
+            <!-- Dynamically populated from education.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 5: ABOUT THE PROJECT & METHODOLOGY
+         ====================================================================== -->
+    <section class="view-section section" id="about-view">
+      <div class="container">
+        
+        <div class="about-grid">
+          <div>
+            <span class="badge badge-primary">Student AI in Healthcare Demonstration</span>
+            <h1 style="margin:0.75rem 0 1rem 0;">About Diabetes Risk Awareness AI</h1>
+            
+            <p>
+              <strong>Diabetes Risk Awareness AI</strong> is an interactive educational and health-literacy web application developed to demonstrate how computational risk models and accessible user experience design can empower individuals to engage proactively in preventative health.
+            </p>
+
+            <h3 style="margin-top:1.75rem; margin-bottom:0.75rem;">Ethical AI &amp; Non-Diagnostic Philosophy</h3>
+            <p>
+              In clinical AI applications, maintaining strict ethical boundaries is paramount. This application adheres strictly to the following principles:
+            </p>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:0.65rem; margin-top:0.75rem;">
+              <li style="display:flex; gap:0.5rem; font-size:0.925rem; color:var(--slate-700);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--primary-600); flex-shrink:0; margin-top:0.2rem;"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Zero Diagnostic Claims:</strong> The tool does not diagnose, predict clinical outcomes, or prescribe pharmaceuticals.</span>
+              </li>
+              <li style="display:flex; gap:0.5rem; font-size:0.925rem; color:var(--slate-700);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--primary-600); flex-shrink:0; margin-top:0.2rem;"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Transparent Weighting:</strong> All risk scoring formulas are open, transparent, and grounded in published epidemiological literature.</span>
+              </li>
+              <li style="display:flex; gap:0.5rem; font-size:0.925rem; color:var(--slate-700);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--primary-600); flex-shrink:0; margin-top:0.2rem;"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Total Client-Side Privacy:</strong> No personal or health responses are transmitted to any remote server or persistent database.</span>
+              </li>
+            </ul>
+
+            <h3 style="margin-top:1.75rem; margin-bottom:0.75rem;">When to Consult a Physician</h3>
+            <p>
+              If your awareness score falls in the Moderate or Higher bands, or if you experience symptoms such as persistent thirst, unexplained weight loss, or chronic fatigue, we strongly encourage scheduling a routine consultation with your doctor.
+            </p>
+          </div>
+
+          <!-- Scoring Model Technical Breakdown -->
+          <div class="scoring-logic-box">
+            <h3>Scoring Architecture</h3>
+            <p>
+              The application uses an educational point-weighting algorithm adapted from the Finnish Diabetes Risk Score (FINDRISC) and ADA Risk Tool:
+            </p>
+
+            <ul class="logic-weights-list">
+              <li class="logic-weight-item">
+                <span>Age Group:</span>
+                <span>0 to 8 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Family History:</span>
+                <span>0 to 7 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Gestational History:</span>
+                <span>0 to 5 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Blood Pressure History:</span>
+                <span>0 to 6 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Prior Glycemic/Prediabetes:</span>
+                <span>0 to 9 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Physical Activity Level:</span>
+                <span>0 to 6 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Dietary Patterns:</span>
+                <span>0 to 5 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Waist &amp; Visceral Adiposity:</span>
+                <span>0 to 6 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Sleep Habits &amp; Quality:</span>
+                <span>0 to 4 Points</span>
+              </li>
+              <li class="logic-weight-item">
+                <span>Tobacco &amp; Smoking Status:</span>
+                <span>0 to 4 Points</span>
+              </li>
+            </ul>
+
+            <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.1); font-size:0.8rem; color:var(--slate-400);">
+              Classification Bands: Lower (0–14 pts) | Moderate (15–27 pts) | Higher (28+ pts)
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo" style="cursor:default;">
+            <div class="brand-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                <path d="M12 9v6M9 12h6"/>
+              </svg>
+            </div>
+            <div class="brand-name">
+              <span class="brand-title">Diabetes Risk Awareness</span>
+              <span class="brand-subtitle">AI Health Education</span>
+            </div>
+          </div>
+          <p>
+            An evidence-informed, non-diagnostic digital tool created for student AI-in-healthcare demonstration and community health literacy.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home" class="nav-link" data-view="home">Home</a></li>
+            <li><a href="#assessment" class="nav-link" data-view="assessment">Risk Assessment</a></li>
+            <li><a href="#education" class="nav-link" data-view="education">Diabetes Education</a></li>
+            <li><a href="#about" class="nav-link" data-view="about">About the Project</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Educational Topics</h4>
+          <ul class="footer-links">
+            <li><button type="button" class="nav-link" data-view="education" onclick="document.querySelector('[data-tab=\'overview\']').click();">Insulin Resistance</button></li>
+            <li><button type="button" class="nav-link" data-view="education" onclick="document.querySelector('[data-tab=\'types\']').click();">Type 1 vs. Type 2</button></li>
+            <li><button type="button" class="nav-link" data-view="education" onclick="document.querySelector('[data-tab=\'symptoms\']').click();">Early Warning Signs</button></li>
+            <li><button type="button" class="nav-link" data-view="education" onclick="document.querySelector('[data-tab=\'tests\']').click();">HbA1c &amp; Blood Tests</button></li>
+            <li><button type="button" class="nav-link" data-view="education" onclick="document.querySelector('[data-tab=\'myths\']').click();">Myth vs. Fact</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Prominent Medical Disclaimer Box -->
+      <div class="footer-disclaimer-box">
+        <strong>Prominent Medical Disclaimer:</strong><br />
+        This tool is for educational and risk-awareness purposes only. It does not diagnose diabetes, predict whether an individual has diabetes, or replace professional medical advice, testing, or clinical assessment. If you have concerns about your health, blood sugar levels, or metabolic risk, please consult a qualified healthcare provider.
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Diabetes Risk Awareness AI — Academic &amp; Health Literacy Demonstration.</span>
+        <span>Client-Side Execution • Zero Data Collection • Open Healthcare Education</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/questionnaire.js"></script>
+  <script src="js/risk-engine.js"></script>
+  <script src="js/education.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
